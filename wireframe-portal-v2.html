@@ -1,0 +1,777 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portal — Wireframe v0.1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper:      #fbf6ec;
+      --paper-tint: #f5eedf;
+      --ink:        #2b2620;
+      --pencil:     #4d473d;
+      --rule:       #c8bfa9;
+      --grid:       #e3d8b8;
+      --accent:     #d8482b;
+      --highlight:  #f9d27c;
+      --blue:       #3b6e8e;
+      --note-y:     #fff19a;
+      --note-p:     #ffd5c9;
+      --serif:      'DM Serif Display', 'Iowan Old Style', Georgia, serif;
+      --hand:       'Patrick Hand', 'Caveat', cursive;
+      --bold:       'Caveat', 'Patrick Hand', cursive;
+      --mono:       'IBM Plex Mono', ui-monospace, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle, rgba(43,38,32,0.045) 1px, transparent 1.4px) 0 0 / 22px 22px,
+        var(--paper);
+      font: 16px/1.5 var(--hand);
+    }
+    .page { padding: 32px 48px 64px; max-width: 1340px; margin: 0 auto; }
+
+    .head {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 24px;
+      align-items: end;
+      padding-bottom: 14px;
+      border-bottom: 2.5px solid var(--ink);
+      margin-bottom: 4px;
+    }
+    .head h1 {
+      font: 800 52px/1 var(--serif);
+      margin: 0;
+      letter-spacing: -0.006em;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .head h1 em { font-style: italic; }
+    .pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font: 12px/1 var(--mono);
+      padding: 6px 10px;
+      border: 1.5px dashed var(--accent);
+      color: var(--accent);
+      transform: rotate(-2.2deg);
+      letter-spacing: 0.18em;
+      background: var(--paper);
+      white-space: nowrap;
+    }
+    .pin-dot { width: 6px; height: 6px; background: var(--accent); transform: rotate(45deg); }
+    .head .sub { font: 18px/1.4 var(--hand); color: var(--pencil); align-self: center; }
+    .head .meta {
+      font: 11px/1.5 var(--mono);
+      color: var(--pencil);
+      letter-spacing: 0.14em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+    .head .meta b { color: var(--ink); }
+
+    .tabs { display: flex; gap: 6px; padding: 16px 0 12px; flex-wrap: wrap; }
+    .tab {
+      font: 16px/1 var(--hand);
+      padding: 10px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--pencil);
+      position: relative;
+      transform: rotate(-0.4deg);
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.15s;
+    }
+    .tab:hover { color: var(--ink); }
+    .tab .num {
+      font: 11px/1 var(--mono);
+      color: inherit;
+      padding: 3px 5px;
+      border: 1.5px solid currentColor;
+      letter-spacing: 0.06em;
+    }
+    .tab .glyph {
+      width: 14px; height: 14px;
+      border: 1.5px solid currentColor;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+    }
+    .tab.active { color: var(--ink); }
+    .tab.active::before {
+      content: '';
+      position: absolute;
+      inset: 4px -2px 6px;
+      background: var(--highlight);
+      transform: skew(-8deg);
+      z-index: -1;
+      opacity: 0.85;
+    }
+    .tab.active .glyph::after { content: '✓'; }
+
+    .canvas {
+      position: relative;
+      background:
+        repeating-linear-gradient(0deg,   var(--grid) 0 1px, transparent 1px 24px),
+        repeating-linear-gradient(90deg,  var(--grid) 0 1px, transparent 1px 24px),
+        var(--paper-tint);
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      padding: 26px 26px 36px;
+      box-shadow: 6px 8px 0 -4px rgba(43,38,32,0.18);
+    }
+
+    .screen { display: none; position: relative; }
+    .screen.active { display: block; }
+
+    .slabel { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .slabel h2 { font: 800 30px/1 var(--serif); margin: 0; }
+    .pill {
+      font: 12px/1 var(--mono);
+      padding: 5px 9px;
+      border: 1.5px solid var(--pencil);
+      border-radius: 999px;
+      color: var(--pencil);
+      letter-spacing: 0.12em;
+      transform: rotate(1.2deg);
+    }
+    .lede { font: 17px/1.5 var(--hand); color: var(--pencil); margin: 0 0 16px; max-width: 72ch; }
+
+    .browser {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border: 2px solid var(--pencil);
+      border-radius: 999px;
+      background: var(--paper);
+      margin-bottom: 16px;
+    }
+    .browser .dots { display: flex; gap: 6px; }
+    .browser .dots span { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--pencil); }
+    .browser .url { flex: 1; font: 14px/1 var(--hand); color: var(--pencil); }
+    .browser .usr { font: 14px/1 var(--hand); color: var(--pencil); }
+
+    .layout { display: grid; grid-template-columns: 200px 1fr; gap: 22px; }
+    aside.nav { padding: 10px 0; }
+    aside.nav .brand {
+      font: 800 28px/1 var(--serif);
+      font-style: italic;
+      padding: 4px 6px;
+      border-bottom: 2px solid var(--ink);
+      display: inline-block;
+      margin-bottom: 18px;
+    }
+    aside.nav ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+    aside.nav li {
+      font: 17px/1.2 var(--hand);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px;
+      position: relative;
+    }
+    aside.nav li .sq { width: 14px; height: 14px; border: 1.5px solid var(--pencil); flex-shrink: 0; }
+    aside.nav li.active { color: var(--ink); }
+    aside.nav li.active::before {
+      content: '';
+      position: absolute;
+      left: -4px; right: -8px; top: 4px; bottom: 6px;
+      background: var(--highlight);
+      opacity: 0.6;
+      transform: skew(-6deg);
+      z-index: -1;
+    }
+
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 14px 0; }
+    .kpi { border: 2px solid var(--pencil); border-radius: 10px; padding: 14px; background: var(--paper); }
+    .kpi .kl { font: 12px/1 var(--mono); color: var(--pencil); letter-spacing: 0.14em; text-transform: uppercase; }
+    .kpi .kv { font: 800 44px/1 var(--serif); margin-top: 8px; color: var(--accent); }
+    .kpi .kv.blue { color: var(--blue); }
+    .kpi .ks { font: 12px/1.4 var(--hand); color: var(--pencil); margin-top: 6px; }
+    .kpi.t1 { transform: rotate(-0.6deg); }
+    .kpi.t2 { transform: rotate(0.4deg); }
+    .kpi.t3 { transform: rotate(-0.2deg); }
+    .kpi.t4 { transform: rotate(0.7deg); }
+
+    .panels { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
+    .panel { border: 2px solid var(--pencil); border-radius: 10px; padding: 14px; background: var(--paper); }
+    .panel h3 {
+      font: 700 13px/1 var(--mono);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin: 0 0 14px;
+      color: var(--pencil);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel h3 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .panel svg { width: 100%; height: 160px; display: block; }
+
+    .slines span {
+      display: block;
+      height: 9px;
+      background: var(--pencil);
+      opacity: 0.13;
+      border-radius: 4px;
+      margin: 8px 0;
+    }
+
+    .tbl { border: 1.5px solid var(--pencil); border-radius: 6px; overflow: hidden; background: var(--paper); margin-top: 12px; }
+    .tbl-head { background: var(--paper-tint); font: 12px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--pencil); padding: 8px 12px; border-bottom: 1px solid var(--grid); }
+    .tbl-row { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--grid); }
+    .tbl-row:last-child { border-bottom: none; }
+    .tbl-cell { height: 8px; background: var(--pencil); opacity: 0.12; border-radius: 4px; flex-shrink: 0; }
+
+    .tog { display: inline-flex; gap: 4px; padding: 4px; border: 1.5px solid var(--pencil); border-radius: 999px; }
+    .tog span { font: 13px/1 var(--hand); padding: 6px 10px; border-radius: 999px; color: var(--pencil); }
+    .tog span.on { background: var(--highlight); color: var(--ink); }
+
+    .events { padding: 12px 14px; border: 2px dashed var(--pencil); border-radius: 10px; margin-top: 14px; background: var(--paper); }
+    .events .el { font: 12px/1 var(--mono); letter-spacing: 0.14em; color: var(--accent); text-transform: uppercase; margin-bottom: 8px; }
+
+    .date-strip { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+    .dc {
+      flex-shrink: 0;
+      border: 1.5px solid var(--pencil);
+      border-radius: 8px;
+      padding: 8px 12px;
+      text-align: center;
+      background: var(--paper);
+      min-width: 58px;
+    }
+    .dc .dday { font: 11px/1 var(--mono); color: var(--pencil); text-transform: uppercase; letter-spacing: 0.1em; }
+    .dc .dnum { font: 800 26px/1 var(--serif); }
+    .dc.today { background: var(--highlight); border-color: var(--ink); }
+    .dc.today .dnum { color: var(--accent); }
+
+    .tl-wrap { display: grid; grid-template-columns: 1fr 220px; gap: 18px; }
+    .tl-col-label { font: 12px/1 var(--mono); color: var(--pencil); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; }
+
+    .timeline { display: flex; flex-direction: column; gap: 12px; position: relative; }
+    .timeline::before { content: ''; position: absolute; left: 20px; top: 0; bottom: 0; width: 2px; background: var(--grid); }
+    .tli { display: flex; gap: 0; align-items: flex-start; }
+    .tli-dot {
+      width: 14px; height: 14px;
+      border: 2px solid var(--pencil);
+      border-radius: 50%;
+      background: var(--paper);
+      flex-shrink: 0;
+      margin-top: 4px;
+      position: relative;
+      z-index: 1;
+      margin-left: 14px;
+    }
+    .tli-dot.ac { background: var(--accent); border-color: var(--accent); }
+    .tli-body {
+      margin-left: 14px;
+      flex: 1;
+      border: 1.5px dashed var(--pencil);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: var(--paper);
+    }
+    .tli-time { font: 11px/1 var(--mono); color: var(--pencil); letter-spacing: 0.1em; }
+    .tli-title { font: 17px/1.2 var(--hand); margin: 4px 0 0; }
+
+    .deadline-card { border-radius: 8px; padding: 10px 12px; background: var(--paper); margin-bottom: 10px; }
+    .dl-label { font: 11px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+    .dl-title { font: 16px/1.2 var(--hand); }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 10px 18px;
+      background: var(--paper);
+      margin-bottom: 14px;
+    }
+    .search-bar .ph { flex: 1; font: 17px/1 var(--hand); color: var(--rule); }
+    .search-bar .kbd { font: 11px/1 var(--mono); padding: 2px 6px; border: 1.5px solid var(--pencil); border-radius: 4px; color: var(--pencil); }
+
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .chip { font: 14px/1 var(--hand); padding: 6px 12px; border: 1.5px solid var(--pencil); border-radius: 999px; color: var(--pencil); }
+    .chip.on { background: var(--highlight); border-color: var(--ink); color: var(--ink); transform: rotate(-0.5deg); }
+
+    .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card { border: 2px solid var(--pencil); border-radius: 10px; background: var(--paper); padding: 14px; }
+    .card.feat { border-color: var(--accent); grid-column: span 2; }
+    .card-thumb {
+      border: 1.5px dashed var(--pencil);
+      border-radius: 6px;
+      height: 80px;
+      background: var(--paper-tint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .card.feat .card-thumb { height: 100px; }
+    .card-tag { font: 11px/1 var(--mono); letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase; }
+    .card-title { font: 700 18px/1.2 var(--hand); margin: 4px 0 2px; }
+    .card-meta { font: 13px/1.4 var(--hand); color: var(--pencil); }
+
+    .qactions { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .qa {
+      flex: 1;
+      min-width: 90px;
+      border: 2px dashed var(--pencil);
+      border-radius: 8px;
+      padding: 12px;
+      background: var(--paper);
+      text-align: center;
+    }
+    .qa .qa-label { font: 12px/1 var(--mono); color: var(--pencil); letter-spacing: 0.1em; text-transform: uppercase; }
+    .qa .qa-icon { font: 800 26px/1 var(--serif); margin-top: 6px; }
+
+    .sticky {
+      position: absolute;
+      padding: 10px 12px;
+      font: 15px/1.3 var(--hand);
+      box-shadow: 4px 6px 0 -2px rgba(43,38,32,0.18);
+      max-width: 196px;
+      z-index: 10;
+    }
+    .sticky.sy { background: var(--note-y); }
+    .sticky.sp { background: var(--note-p); }
+    .sticky .tape {
+      position: absolute;
+      top: -10px; left: 30px;
+      width: 70px; height: 18px;
+      background: rgba(43,38,32,0.18);
+      transform: rotate(-4deg);
+    }
+    .sticky b { font-family: var(--bold); font-weight: 700; }
+
+    .legend {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border: 1.5px dashed var(--rule);
+      border-radius: 8px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 8px; font: 12px/1 var(--mono); color: var(--pencil); letter-spacing: 0.08em; }
+    .ls { width: 16px; height: 16px; border-radius: 2px; }
+
+    @media (max-width: 1040px) {
+      .layout { grid-template-columns: 1fr; }
+      .kpis { grid-template-columns: 1fr 1fr; }
+      .panels { grid-template-columns: 1fr; }
+      .card-grid { grid-template-columns: 1fr 1fr; }
+      .card.feat { grid-column: span 2; }
+      .tl-wrap { grid-template-columns: 1fr; }
+      .sticky { display: none; }
+      .page { padding: 20px 20px 48px; }
+      .head { grid-template-columns: 1fr; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <div class="head" data-od-id="head">
+    <h1>
+      <em>Portal</em>
+      <span class="pin"><span class="pin-dot"></span>WIREFRAME v0.1</span>
+    </h1>
+    <div class="sub">Four layout variants — click tabs to switch · annotated in marker</div>
+    <div class="meta">
+      <b>DATE</b> 2026-05-01<br/>
+      <b>DEVICE</b> DESKTOP 1440<br/>
+      <b>FIDELITY</b> LOW
+    </div>
+  </div>
+
+  <div class="tabs" data-od-id="tabs">
+    <div class="tab active" data-tab="a">
+      <span class="glyph"></span><span class="num">01</span>A · ORGANIZED
+    </div>
+    <div class="tab" data-tab="b">
+      <span class="glyph"></span><span class="num">02</span>B · DASHBOARD
+    </div>
+    <div class="tab" data-tab="c">
+      <span class="glyph"></span><span class="num">03</span>C · TIMELINE
+    </div>
+    <div class="tab" data-tab="d">
+      <span class="glyph"></span><span class="num">04</span>D · DISCOVERY
+    </div>
+  </div>
+
+  <div class="canvas" data-od-id="canvas">
+
+    <!-- SCREEN A · ORGANIZED -->
+    <div class="screen active" id="screen-a" data-od-id="screen-a">
+      <div class="slabel">
+        <h2>A · Organized</h2>
+        <span class="pill">CLASSIC NAV</span>
+      </div>
+      <p class="lede">Traditional sidebar portal — nav on left, wide content right. Familiar, scannable, safe default for power users who need fast access to everything.</p>
+      <div class="browser" data-od-id="browser-a">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="url">portal.acme.io / home</div>
+        <div class="usr">▸ alex.morgan</div>
+      </div>
+      <div class="layout">
+        <aside class="nav" data-od-id="sidebar-a">
+          <span class="brand">Acme</span>
+          <ul>
+            <li class="active"><span class="sq"></span>Home</li>
+            <li><span class="sq"></span>Projects</li>
+            <li><span class="sq"></span>Team</li>
+            <li><span class="sq"></span>Reports</li>
+            <li><span class="sq"></span>Settings</li>
+          </ul>
+        </aside>
+        <div data-od-id="main-a">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;flex-wrap:wrap;gap:8px;">
+            <div>
+              <div style="font:12px/1 var(--mono);color:var(--pencil);letter-spacing:0.12em;text-transform:uppercase;">WELCOME BACK</div>
+              <div style="font:800 28px/1 var(--serif);font-style:italic;margin-top:4px;">Alex Morgan</div>
+            </div>
+            <div class="tog">
+              <span class="on">Day</span><span>Week</span><span>Month</span>
+            </div>
+          </div>
+          <div class="qactions" data-od-id="qactions-a">
+            <div class="qa"><div class="qa-label">NEW PROJECT</div><div class="qa-icon">+</div></div>
+            <div class="qa"><div class="qa-label">INVITE</div><div class="qa-icon">✉</div></div>
+            <div class="qa"><div class="qa-label">EXPORT</div><div class="qa-icon">↗</div></div>
+          </div>
+          <div style="font:12px/1 var(--mono);color:var(--pencil);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:6px;">Recent Projects</div>
+          <div class="tbl" data-od-id="table-a">
+            <div class="tbl-head">Name · Status · Owner · Updated</div>
+            <div class="tbl-row"><div class="tbl-cell" style="width:32%;"></div><div class="tbl-cell" style="width:14%;"></div><div class="tbl-cell" style="width:20%;"></div><div class="tbl-cell" style="width:18%;"></div></div>
+            <div class="tbl-row"><div class="tbl-cell" style="width:26%;"></div><div class="tbl-cell" style="width:14%;"></div><div class="tbl-cell" style="width:22%;"></div><div class="tbl-cell" style="width:16%;"></div></div>
+            <div class="tbl-row"><div class="tbl-cell" style="width:30%;"></div><div class="tbl-cell" style="width:12%;"></div><div class="tbl-cell" style="width:24%;"></div><div class="tbl-cell" style="width:20%;"></div></div>
+            <div class="tbl-row"><div class="tbl-cell" style="width:24%;"></div><div class="tbl-cell" style="width:16%;"></div><div class="tbl-cell" style="width:18%;"></div><div class="tbl-cell" style="width:22%;"></div></div>
+          </div>
+          <div class="events" data-od-id="activity-a">
+            <div class="el">Activity Feed</div>
+            <div class="slines"><span style="width:82%;"></span><span style="width:67%;"></span><span style="width:75%;"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sticky sy" style="top:22px;right:28px;transform:rotate(2.4deg);" data-od-id="sticky-a1">
+        <div class="tape"></div>
+        <b>test w/ power users first</b><br/>nav = muscle memory
+      </div>
+      <div class="sticky sp" style="top:320px;right:44px;transform:rotate(-2.8deg);" data-od-id="sticky-a2">
+        <div class="tape" style="left:50px;"></div>
+        <b>page 1 / 4</b><br/>quick actions: max 3
+      </div>
+    </div>
+
+    <!-- SCREEN B · DASHBOARD -->
+    <div class="screen" id="screen-b" data-od-id="screen-b">
+      <div class="slabel">
+        <h2>B · Dashboard</h2>
+        <span class="pill">DATA-FORWARD</span>
+      </div>
+      <p class="lede">KPIs above the fold. Data team favourite — everything visible at a glance before scrolling. Add sparklines inside tiles to add signal without adding pages.</p>
+      <div class="browser" data-od-id="browser-b">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="url">portal.acme.io / dashboard</div>
+        <div class="usr">▸ alex.morgan</div>
+      </div>
+      <div class="layout">
+        <aside class="nav" data-od-id="sidebar-b">
+          <span class="brand">Acme</span>
+          <ul>
+            <li><span class="sq"></span>Home</li>
+            <li class="active"><span class="sq"></span>Dashboard</li>
+            <li><span class="sq"></span>Projects</li>
+            <li><span class="sq"></span>Team</li>
+            <li><span class="sq"></span>Reports</li>
+          </ul>
+        </aside>
+        <div data-od-id="main-b">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+            <div style="font:800 26px/1 var(--serif);font-style:italic;">This Month</div>
+            <div class="tog"><span>7d</span><span class="on">30d</span><span>90d</span><span>YTD</span></div>
+          </div>
+          <div class="kpis" data-od-id="kpis-b">
+            <div class="kpi t1"><div class="kl">ACTIVE PROJECTS</div><div class="kv">24</div><div class="ks">↑ +4 vs last month</div></div>
+            <div class="kpi t2"><div class="kl">TEAM MEMBERS</div><div class="kv blue">138</div><div class="ks">3 pending invites</div></div>
+            <div class="kpi t3"><div class="kl">TASKS CLOSED</div><div class="kv">1.2k</div><div class="ks">↑ +18% on target</div></div>
+            <div class="kpi t4"><div class="kl">COMPLETION</div><div class="kv blue">79%</div><div class="ks">▰▰▰▰▰▰▰▱</div></div>
+          </div>
+          <div class="panels" data-od-id="panels-b">
+            <div class="panel" data-od-id="chart-b">
+              <h3><span class="dot"></span>CHART · Task velocity (30 days)</h3>
+              <svg viewBox="0 0 480 160" aria-label="Placeholder line chart" style="height:160px;">
+                <line x1="14" y1="110" x2="460" y2="110" stroke="#e3d8b8" stroke-width="1" stroke-dasharray="4,4"/>
+                <line x1="14" y1="80"  x2="460" y2="80"  stroke="#e3d8b8" stroke-width="1" stroke-dasharray="4,4"/>
+                <line x1="14" y1="50"  x2="460" y2="50"  stroke="#e3d8b8" stroke-width="1" stroke-dasharray="4,4"/>
+                <path d="M14 142 L460 142" stroke="#4d473d" stroke-width="1.6" fill="none"/>
+                <path d="M14 14  L14 142"  stroke="#4d473d" stroke-width="1.6" fill="none"/>
+                <path d="M18 120 C60 112,100 118,140 102 S220 78,270 66 S370 42,430 28 S458 22,462 18"
+                      stroke="#d8482b" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="80"  cy="114" r="4" fill="#d8482b"/>
+                <circle cx="180" cy="92"  r="4" fill="#d8482b"/>
+                <circle cx="310" cy="52"  r="4" fill="#d8482b"/>
+                <circle cx="435" cy="28"  r="4" fill="#d8482b"/>
+                <text x="18" y="114" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4d473d">20</text>
+                <text x="18" y="84"  font-family="IBM Plex Mono,monospace" font-size="10" fill="#4d473d">40</text>
+                <text x="18" y="54"  font-family="IBM Plex Mono,monospace" font-size="10" fill="#4d473d">60</text>
+              </svg>
+            </div>
+            <div class="panel" data-od-id="bars-b">
+              <h3><span class="dot"></span>BREAKDOWN · By team</h3>
+              <svg viewBox="0 0 320 160" aria-label="Placeholder bar chart" style="height:160px;">
+                <defs>
+                  <pattern id="hatch-b" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+                    <line x1="0" y1="0" x2="0" y2="6" stroke="#2b2620" stroke-width="1.6"/>
+                  </pattern>
+                </defs>
+                <path d="M14 142 L306 142" stroke="#4d473d" stroke-width="1.6" fill="none"/>
+                <path d="M14 14  L14 142"  stroke="#4d473d" stroke-width="1.6" fill="none"/>
+                <rect x="30"  y="58"  width="36" height="84"  fill="url(#hatch-b)" stroke="#2b2620" stroke-width="1.4"/>
+                <rect x="84"  y="36"  width="36" height="106" fill="url(#hatch-b)" stroke="#2b2620" stroke-width="1.4"/>
+                <rect x="138" y="78"  width="36" height="64"  fill="url(#hatch-b)" stroke="#2b2620" stroke-width="1.4"/>
+                <rect x="192" y="22"  width="36" height="120" fill="url(#hatch-b)" stroke="#2b2620" stroke-width="1.4"/>
+                <rect x="246" y="48"  width="36" height="94"  fill="url(#hatch-b)" stroke="#2b2620" stroke-width="1.4"/>
+                <text x="14" y="158" font-family="IBM Plex Mono,monospace" font-size="10" fill="#4d473d">ENG / DES / MKT / OPS / DATA</text>
+              </svg>
+            </div>
+          </div>
+          <div class="events" data-od-id="notifs-b">
+            <div class="el">🔔 Notifications</div>
+            <div class="slines"><span style="width:80%;"></span><span style="width:62%;"></span><span style="width:72%;"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="sticky sy" style="top:18px;right:28px;transform:rotate(1.8deg);" data-od-id="sticky-b1">
+        <div class="tape"></div>
+        <b>KPIs fold-1</b><br/>data team loves it —<br/>test scroll depth
+      </div>
+      <div class="sticky sp" style="top:310px;right:48px;transform:rotate(-3deg);" data-od-id="sticky-b2">
+        <div class="tape" style="left:44px;"></div>
+        <b>page 2 / 4</b><br/>sparklines inside tiles?
+      </div>
+    </div>
+
+    <!-- SCREEN C · TIMELINE -->
+    <div class="screen" id="screen-c" data-od-id="screen-c">
+      <div class="slabel">
+        <h2>C · Timeline</h2>
+        <span class="pill">CHRONOLOGICAL</span>
+      </div>
+      <p class="lede">Time-first layout. Date strip at top — auto-scrolls to "today" on load. Events in a vertical feed, upcoming deadlines pinned to the right rail.</p>
+      <div class="browser" data-od-id="browser-c">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="url">portal.acme.io / timeline</div>
+        <div class="usr">▸ alex.morgan</div>
+      </div>
+      <div class="layout">
+        <aside class="nav" data-od-id="sidebar-c">
+          <span class="brand">Acme</span>
+          <ul>
+            <li><span class="sq"></span>Home</li>
+            <li><span class="sq"></span>Dashboard</li>
+            <li><span class="sq"></span>Projects</li>
+            <li class="active"><span class="sq"></span>Timeline</li>
+            <li><span class="sq"></span>Reports</li>
+          </ul>
+        </aside>
+        <div data-od-id="main-c">
+          <div class="date-strip" data-od-id="date-strip-c">
+            <div class="dc"><div class="dday">MON</div><div class="dnum">28</div></div>
+            <div class="dc"><div class="dday">TUE</div><div class="dnum">29</div></div>
+            <div class="dc"><div class="dday">WED</div><div class="dnum">30</div></div>
+            <div class="dc today"><div class="dday">THU</div><div class="dnum">01</div></div>
+            <div class="dc"><div class="dday">FRI</div><div class="dnum">02</div></div>
+            <div class="dc"><div class="dday">SAT</div><div class="dnum">03</div></div>
+            <div class="dc"><div class="dday">SUN</div><div class="dnum">04</div></div>
+            <div class="dc"><div class="dday">MON</div><div class="dnum">05</div></div>
+          </div>
+          <div class="tl-wrap">
+            <div>
+              <div class="tl-col-label">Today — May 01, 2026</div>
+              <div class="timeline" data-od-id="timeline-c">
+                <div class="tli"><div class="tli-dot ac"></div><div class="tli-body"><div class="tli-time">09:00 AM</div><div class="tli-title">Sprint review · Design team</div></div></div>
+                <div class="tli"><div class="tli-dot"></div><div class="tli-body"><div class="tli-time">11:30 AM</div><div class="tli-title">API v2 launch milestone</div></div></div>
+                <div class="tli"><div class="tli-dot"></div><div class="tli-body"><div class="tli-time">02:00 PM</div><div class="tli-title">Stakeholder demo · Q2 road-map</div></div></div>
+                <div class="tli"><div class="tli-dot"></div><div class="tli-body"><div class="tli-time">04:30 PM</div><div class="tli-title">Retro · 3 items in backlog</div></div></div>
+              </div>
+            </div>
+            <div>
+              <div class="tl-col-label">Deadlines</div>
+              <div class="deadline-card" style="border:1.5px solid var(--accent);" data-od-id="dl-today">
+                <div class="dl-label" style="color:var(--accent);">DUE TODAY</div>
+                <div class="dl-title">Q1 Retro deck</div>
+              </div>
+              <div class="deadline-card" style="border:1.5px solid var(--pencil);">
+                <div class="dl-label" style="color:var(--pencil);">MAY 05</div>
+                <div class="dl-title">Budget sign-off</div>
+              </div>
+              <div class="deadline-card" style="border:1.5px solid var(--pencil);">
+                <div class="dl-label" style="color:var(--pencil);">MAY 12</div>
+                <div class="dl-title">Design handoff v3</div>
+              </div>
+              <div class="deadline-card" style="border:1.5px solid var(--pencil);">
+                <div class="dl-label" style="color:var(--pencil);">MAY 20</div>
+                <div class="dl-title">Eng spec freeze</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sticky sy" style="top:20px;right:28px;transform:rotate(2deg);" data-od-id="sticky-c1">
+        <div class="tape"></div>
+        <b>auto-scroll →</b><br/>jump to today on load<br/>+ highlight marker
+      </div>
+      <div class="sticky sp" style="top:340px;right:42px;transform:rotate(-3.4deg);" data-od-id="sticky-c2">
+        <div class="tape" style="left:46px;"></div>
+        <b>page 3 / 4</b><br/>date strip sticky<br/>on scroll?
+      </div>
+    </div>
+
+    <!-- SCREEN D · DISCOVERY -->
+    <div class="screen" id="screen-d" data-od-id="screen-d">
+      <div class="slabel">
+        <h2>D · Discovery</h2>
+        <span class="pill">BROWSE + SEARCH</span>
+      </div>
+      <p class="lede">Search-first. Tag filters, a featured slot, lazy-loaded card grid. Good for content-heavy portals where users browse more than navigate.</p>
+      <div class="browser" data-od-id="browser-d">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="url">portal.acme.io / discover</div>
+        <div class="usr">▸ alex.morgan</div>
+      </div>
+      <div class="layout">
+        <aside class="nav" data-od-id="sidebar-d">
+          <span class="brand">Acme</span>
+          <ul>
+            <li><span class="sq"></span>Home</li>
+            <li><span class="sq"></span>Dashboard</li>
+            <li><span class="sq"></span>Projects</li>
+            <li><span class="sq"></span>Timeline</li>
+            <li class="active"><span class="sq"></span>Discover</li>
+          </ul>
+        </aside>
+        <div data-od-id="main-d">
+          <div class="search-bar" data-od-id="search-d">
+            <span style="font:18px/1 var(--hand);color:var(--pencil);">⌕</span>
+            <span class="ph">Search projects, people, docs…</span>
+            <span class="kbd">⌘K</span>
+          </div>
+          <div class="chips" data-od-id="chips-d">
+            <div class="chip on">All</div>
+            <div class="chip">Engineering</div>
+            <div class="chip">Design</div>
+            <div class="chip">Marketing</div>
+            <div class="chip">Archived</div>
+          </div>
+          <div class="card-grid" data-od-id="cards-d">
+            <div class="card feat" style="transform:rotate(-0.2deg);">
+              <div class="card-thumb">
+                <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
+                  <rect x="4" y="4" width="48" height="48" rx="4" stroke="#4d473d" stroke-width="1.5" fill="none" stroke-dasharray="7,4"/>
+                  <line x1="4"  y1="28" x2="52" y2="28" stroke="#e3d8b8" stroke-width="1"/>
+                  <line x1="28" y1="4"  x2="28" y2="52" stroke="#e3d8b8" stroke-width="1"/>
+                  <text x="28" y="32" font-family="Georgia,serif" font-size="11" fill="#d8482b" text-anchor="middle">★ FEATURED</text>
+                </svg>
+              </div>
+              <div class="card-tag">PINNED</div>
+              <div class="card-title">Q2 Product Road-map 2026</div>
+              <div class="card-meta">Updated 2 days ago · 14 contributors</div>
+            </div>
+            <div class="card" style="transform:rotate(-0.4deg);">
+              <div class="card-thumb"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="3" stroke="#4d473d" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/></svg></div>
+              <div class="card-tag">ENGINEERING</div>
+              <div class="card-title">API v2 Spec</div>
+              <div class="card-meta">Updated 4 days ago</div>
+            </div>
+            <div class="card" style="transform:rotate(0.35deg);">
+              <div class="card-thumb"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="3" stroke="#4d473d" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/></svg></div>
+              <div class="card-tag">DESIGN</div>
+              <div class="card-title">Brand Guidelines v3</div>
+              <div class="card-meta">Updated 1 week ago</div>
+            </div>
+            <div class="card" style="transform:rotate(-0.5deg);">
+              <div class="card-thumb"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="3" stroke="#4d473d" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/></svg></div>
+              <div class="card-tag">MARKETING</div>
+              <div class="card-title">Campaign Assets — May</div>
+              <div class="card-meta">Updated 3 days ago</div>
+            </div>
+            <div class="card" style="transform:rotate(0.6deg);">
+              <div class="card-thumb"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="3" stroke="#4d473d" stroke-width="1.5" fill="none" stroke-dasharray="5,3"/></svg></div>
+              <div class="card-tag">ENGINEERING</div>
+              <div class="card-title">Infra Runbook 2026</div>
+              <div class="card-meta">Updated 5 days ago</div>
+            </div>
+          </div>
+          <div style="text-align:center;margin-top:16px;">
+            <div style="display:inline-block;border:2px dashed var(--pencil);border-radius:999px;padding:10px 28px;font:16px/1 var(--hand);color:var(--pencil);">↓ Load more (38 remaining)</div>
+          </div>
+        </div>
+      </div>
+      <div class="sticky sy" style="top:18px;right:28px;transform:rotate(1.6deg);" data-od-id="sticky-d1">
+        <div class="tape"></div>
+        <b>infinite scroll?</b><br/>or paginate + url state<br/>— check eng cost
+      </div>
+      <div class="sticky sp" style="top:320px;right:44px;transform:rotate(-2.6deg);" data-od-id="sticky-d2">
+        <div class="tape" style="left:50px;"></div>
+        <b>page 4 / 4</b><br/>filters = URL params<br/>shareable links
+      </div>
+    </div>
+
+  </div>
+
+  <div class="legend" data-od-id="legend">
+    <div class="legend-item">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+        <defs>
+          <pattern id="hatch-leg" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="4" stroke="#2b2620" stroke-width="1.2"/>
+          </pattern>
+        </defs>
+        <rect width="16" height="16" fill="url(#hatch-leg)" stroke="#2b2620" stroke-width="1"/>
+      </svg>
+      Hatched = placeholder content
+    </div>
+    <div class="legend-item"><div class="ls" style="background:#fff19a;border:1px solid #c8bfa9;"></div>Yellow sticky = design note</div>
+    <div class="legend-item"><div class="ls" style="background:#ffd5c9;border:1px solid #c8bfa9;"></div>Pink sticky = open question</div>
+    <div class="legend-item"><div class="ls" style="background:#f9d27c;border:1px solid #c8bfa9;"></div>Highlight = active state</div>
+    <div class="legend-item" style="margin-left:auto;font:11px/1 var(--mono);color:#c8bfa9;">WIREFRAME v0.1 · LOW FIDELITY · 2026-05-01</div>
+  </div>
+
+</div>
+
+<script>
+  const tabs    = document.querySelectorAll('.tab');
+  const screens = document.querySelectorAll('.screen');
+
+  function activate(id) {
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === id));
+    screens.forEach(s => s.classList.toggle('active', s.id === 'screen-' + id));
+    try { localStorage.setItem('wf-portal-tab', id); } catch(e) {}
+  }
+
+  tabs.forEach(tab => tab.addEventListener('click', () => activate(tab.dataset.tab)));
+
+  try {
+    const saved = localStorage.getItem('wf-portal-tab');
+    if (saved && document.getElementById('screen-' + saved)) activate(saved);
+  } catch(e) {}
+</script>
+</body>
+</html>
